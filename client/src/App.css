@@ -1,0 +1,214 @@
+.App {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #37383B;
+  padding: 20px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.card {
+  background-color: #22262B;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.KnowledgeWindow {
+  flex: 3;
+  min-width: 0;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.KnowledgeWindow.collapsed {
+  flex: 0;
+  width: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.ChartWindow {
+  flex: 7;
+  min-width: 0;
+  transition: all 0.3s ease;
+}
+
+.ChartWindow.expanded {
+  flex: 1;
+}
+
+.user-message {
+  background-color: #3498db;
+  color: white;
+  margin-left: auto;
+  text-align: right;
+}
+
+.assistant-message {
+  background-color: #4a4a4a;
+  color: #ffffff;
+  margin-right: auto;
+}
+
+.toggle-button {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #22262B;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  color: #ffffff;
+  padding: 8px 4px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.toggle-button:hover {
+  background-color: #3498db;
+}
+
+.KnowledgeWindow.collapsed .toggle-button {
+  right: -40px;
+  border-radius: 0 8px 8px 0;
+}
+
+.sidebar {
+  width: 300px;
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid #34495e;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  color: #ecf0f1;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.knowledge-item {
+  background-color: #34495e;
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.knowledge-item:hover {
+  background-color: #3498db;
+}
+
+.knowledge-item h3 {
+  margin: 0 0 5px 0;
+  color: #ecf0f1;
+}
+
+.knowledge-item p {
+  margin: 0;
+  color: #bdc3c7;
+  font-size: 14px;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+}
+
+.chat-header {
+  background-color: #3498db;
+  color: white;
+  padding: 15px 20px;
+  border-bottom: 1px solid #2980b9;
+}
+
+.chat-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.message.user {
+  background-color: #3498db;
+  color: white;
+  margin-left: auto;
+  text-align: right;
+}
+
+.message.assistant {
+  background-color: #e9ecef;
+  color: #333;
+  margin-right: auto;
+}
+
+.chat-input {
+  padding: 20px;
+  background-color: white;
+  border-top: 1px solid #dee2e6;
+}
+
+.input-container {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 25px;
+  font-size: 16px;
+  outline: none;
+}
+
+.chat-input input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.25);
+}
+
+.chat-input button {
+  padding: 12px 24px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.chat-input button:hover {
+  background-color: #2980b9;
+}
+
+.chat-input button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
